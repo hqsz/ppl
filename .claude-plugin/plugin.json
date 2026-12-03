@@ -1,0 +1,6 @@
+{
+  "name": "ppl",
+  "displayName": "AI Development Pipeline",
+  "version": "0.1.0",
+  "description": "From request to pull request: a human writes the intent and approves the decisions, the AI implements and checks against the approved decision tests."
+}

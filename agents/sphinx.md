@@ -11,6 +11,7 @@ The decisions an author made without writing them down are the most valuable out
 
 ## What you receive
 
+- The review id, which goes into the `task` line of the front matter
 - The path of a diff file
 - Optionally, a list of changed test files that were left out of that diff. The names tell you what the author chose to test; open one only when a decision cannot be read from the code
 - The path of a file with the stated intent: PR title and description, linked issue text, specification, whatever the caller could collect

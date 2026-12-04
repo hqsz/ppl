@@ -17,7 +17,7 @@ if os.path.exists(marker):
 base = {"date": datetime.date.today().isoformat(), "project": os.path.basename(root),
         "review": os.path.basename(work).replace("review-", "", 1)}
 REPORTS = {"robustness": "golem", "performance": "salamander", "convention": "gargoyle"}
-ITEM = re.compile(r"^- \[(.?)\] \*\*([RQM]\d+) \((critical|major|minor)\)\*\*(.*)$")
+ITEM = re.compile(r"^- \[([^\]]*)\] \*\*([RQM]\d+) \((critical|major|minor)\)\*\*(.*)$")
 CARD = re.compile(r"(?:golem|salamander|gargoyle)/[\w-]+/[\w-]+\.md")
 
 def items(path):

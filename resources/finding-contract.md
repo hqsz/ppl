@@ -5,11 +5,12 @@ A checking agent does not know which entry point called it. So it records what i
 
 ## Input
 
-A checking agent receives exactly three things. It does not receive the caller's conversation.
+A checking agent receives the following and nothing else. It does not receive the caller's conversation.
 
 1. **Code**: the diff to check, plus read access to the repository when needed
 2. **Drawing**: one with `status: approved`, or one with `source: inferred`
 3. **Checklist directories**: zero or more folders of cards. The agent reads only `<agent>/` inside each and applies the cards whose triggers match
+4. Optionally, **a list of changed test files** left out of the diff (the caller may give Golem and Salamander the change without its tests), and **the path to write the report to**
 
 ## Output
 
@@ -65,6 +66,7 @@ A card states the level its failure usually has, and may state under Level when 
 |---|---|---|
 | defect | Fixing the code settles it | The drawing and the cards alone decide right from wrong |
 | decision-needed | What is right has not been decided | The drawing has no answer, or the drawing looks wrong |
+| pass | The card's trigger matched and its checks hold | Checklist only. A reason is always required |
 | not-applicable | The card does not apply to this change | Checklist only. A reason is always required |
 
 When the class is unclear, use **decision-needed**. Misfiling it as a defect lets Kobold invent policy without a human decision.
@@ -84,4 +86,4 @@ When the class is unclear, use **decision-needed**. Misfiling it as a defect let
 |---|---|---|
 | defect | Kobold fixes it | change request |
 | decision-needed | recorded as an assumption in return.md | question to the author |
-| not-applicable | reason stays in the report | omitted |
+| not-applicable | reason stays in the report | listed with its reason at the end of review.md |

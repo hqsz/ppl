@@ -6,7 +6,7 @@ Cards live at `<agent>/<folder>/<card>.md` inside a checklist directory. Folders
 
 ## Where cards live
 
-Cards are knowledge that belongs to whoever uses the plugin, so they are kept in repositories of their own, not in the plugin's history. The skills look in three places and pass every directory that has cards to the checking agents, which apply all of them:
+Cards are knowledge that belongs to whoever uses the plugin, so they are kept in repositories of their own, not in the plugin's history. The review skill looks in three places (through `scripts/review-collect.py`) and passes every directory that has cards to the checking agents, which apply all of them:
 
 | Location | For |
 |---|---|
